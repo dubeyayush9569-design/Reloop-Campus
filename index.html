@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReUse Campus — Share, Borrow, Exchange &amp; Donate</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Responsive Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <img id="brandLogoImg" src="Reloop Logo.png" alt="Reloop Campus Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">ReLoop<span>Campus</span></span>
+          <span class="brand-sub">Return. Recover. Reuse. Reimagine</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-nav="home"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#browse" class="nav-link" data-nav="browse"><i class="fa-solid fa-grid-2"></i> Browse Items</a>
+        <a href="#list-item" class="nav-link" data-nav="list-item"><i class="fa-solid fa-circle-plus"></i> List an Item</a>
+        <a href="#requests" class="nav-link" data-nav="requests"><i class="fa-solid fa-handshake"></i> My Requests</a>
+        <a href="#dashboard" class="nav-link" data-nav="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        <a href="#auth" class="nav-link" id="navAuthLink" data-nav="auth"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</a>
+        <a href="#profile" class="nav-link" id="navProfileLink" data-nav="profile"><i class="fa-solid fa-user-graduate"></i> Profile</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Notification Bell -->
+        <div class="notif-wrapper">
+          <button class="icon-btn" id="notifBellBtn" aria-label="Notifications" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="badge-dot" id="notifBadge">0</span>
+          </button>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-header">
+              <h4><i class="fa-solid fa-bell"></i> Campus Alerts</h4>
+              <button class="text-btn" id="markAllReadBtn">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+          </div>
+        </div>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 5. HOME PAGE ==================== -->
+    <section id="home" class="page-section active">
+      <div class="hero-wrapper">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-pill">
+              <i class="fa-solid fa-leaf"></i> Zero-Waste University Initiative
+            </div>
+            <h1>Don't Throw It Away. <span>Pass It On!</span></h1>
+            <p class="hero-subtitle">
+              Share, Borrow, Exchange and Donate. Make Your Campus More Sustainable.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" data-nav="auth">
+                <i class="fa-solid fa-rocket"></i> Get Started
+              </button>
+              <button class="btn btn-outline btn-lg" data-nav="browse">
+                <i class="fa-solid fa-compass"></i> Explore Items
+              </button>
+            </div>
+            <div class="hero-trust">
+              <span><i class="fa-solid fa-circle-check"></i> Verified College IDs</span>
+              <span><i class="fa-solid fa-circle-check"></i> 100% Free Peer Sharing</span>
+              <span><i class="fa-solid fa-circle-check"></i> Live Waste Tracking</span>
+            </div>
+          </div>
+
+          <!-- Sustainability-Related Illustration -->
+          <div class="hero-visual">
+            <div class="illustration-card">
+              <svg viewBox="0 0 520 420" class="eco-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Campus Sustainability Illustration">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e0f2fe" />
+                    <stop offset="100%" stop-color="#dcfce7" />
+                  </linearGradient>
+                  <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#10b981" />
+                    <stop offset="100%" stop-color="#059669" />
+                  </linearGradient>
+                  <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#0284c7" />
+                  </linearGradient>
+                </defs>
+                <rect x="16" y="16" width="488" height="388" rx="28" fill="url(#skyGrad)" />
+                <circle cx="415" cy="82" r="36" fill="#fde047" opacity="0.85" />
+                <path d="M0 325 Q130 285 260 320 T520 310 L520 404 L0 404 Z" fill="#86efac" opacity="0.65" />
+                <path d="M0 350 Q160 320 320 350 T520 340 L520 404 L0 404 Z" fill="#34d399" opacity="0.7" />
+                <!-- Campus Building -->
+                <rect x="155" y="135" width="210" height="175" rx="14" fill="#ffffff" stroke="#bae6fd" stroke-width="3" />
+                <polygon points="140,140 260,72 380,140" fill="url(#blueGrad)" />
+                <circle cx="260" cy="112" r="14" fill="#ffffff" />
+                <rect x="182" y="162" width="38" height="36" rx="6" fill="#e0f2fe" />
+                <rect x="241" y="162" width="38" height="36" rx="6" fill="#dcfce7" />
+                <rect x="300" y="162" width="38" height="36" rx="6" fill="#e0f2fe" />
+                <rect x="236" y="232" width="48" height="78" rx="8" fill="url(#greenGrad)" />
+                <!-- Circular Reuse Arrows -->
+                <g transform="translate(88, 185)">
+                  <circle cx="0" cy="0" r="44" fill="#ffffff" stroke="#10b981" stroke-width="4" />
+                  <path d="M-16 -8 A18 18 0 0 1 16 -8" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" />
+                  <polygon points="18,-14 22,-3 11,-4" fill="#059669" />
+                  <path d="M16 10 A18 18 0 0 1 -16 10" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+                  <polygon points="-18,16 -22,5 -11,6" fill="#0284c7" />
+                </g>
+                <!-- Floating Book & Leaf Badge -->
+                <g transform="translate(425, 195)">
+                  <circle cx="0" cy="0" r="42" fill="#ffffff" stroke="#38bdf8" stroke-width="4" />
+                  <path d="M-15 10 C-15 -12, 16 -18, 18 -16 C20 -2, 8 18, -15 10 Z" fill="url(#greenGrad)" />
+                  <path d="M-15 10 L10 -8" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+                <!-- Trees -->
+                <rect x="62" y="275" width="12" height="45" rx="4" fill="#065f46" />
+                <circle cx="68" cy="256" r="28" fill="#10b981" />
+                <rect x="442" y="270" width="12" height="48" rx="4" fill="#065f46" />
+                <circle cx="448" cy="250" r="30" fill="#059669" />
+              </svg>
+              <div class="floating-eco-tag">
+                <i class="fa-solid fa-seedling"></i>
+                <div>
+                  <strong>Campus Circular Loop</strong>
+                  <span>Books • Electronics • Hostel Gear</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Statistics Bar -->
+      <div class="container stats-strip">
+        <div class="stat-box">
+          <div class="stat-icon sea green"><i class="fa-solid fa-recycle"></i></div>
+          <div>
+            <h3 id="homeTotalReused">0</h3>
+            <p>Total Items Reused</p>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon blue"><i class="fa-solid fa-box-open"></i></div>
+          <div>
+            <h3 id="homeActiveListings">0</h3>
+            <p>Active Listings</p>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon teal"><i class="fa-solid fa-users"></i></div>
+          <div>
+            <h3 id="homeRegisteredStudents">0</h3>
+            <p>Registered Students</p>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon emerald"><i class="fa-solid fa-arrows-rotate"></i></div>
+          <div>
+            <h3 id="homeSuccessfulExchanges">0</h3>
+            <p>Successful Exchanges</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- How Campus Sharing Works -->
+      <div class="container section-block">
+        <div class="section-heading">
+          <span class="eyebrow">Simple 3-Step Workflow</span>
+          <h2>How ReUse Campus Works</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="card step-card">
+            <div class="step-num">01</div>
+            <i class="fa-solid fa-camera-retro step-ico"></i>
+            <h3>List Unused Gear</h3>
+            <p>Snap a photo of textbooks, calculators, lab coats, or hostel items and choose Lend, Exchange, or Donate.</p>
+          </div>
+          <div class="card step-card">
+            <div class="step-num">02</div>
+            <i class="fa-solid fa-wand-magic-sparkles step-ico"></i>
+            <h3>Smart Match &amp; Request</h3>
+            <p>Use our Smart Item Matcher to find peers in your department and send instant borrow or exchange requests.</p>
+          </div>
+          <div class="card step-card">
+            <div class="step-num">03</div>
+            <i class="fa-solid fa-earth-americas step-ico"></i>
+            <h3>Pass It On &amp; Track Impact</h3>
+            <p>Track return dates automatically and watch your personal CO₂ and campus waste reduction score climb.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 12. REUSE IMPACT CALCULATOR ==================== -->
+      <div class="container section-block" id="impactSection">
+        <div class="impact-banner card">
+          <div class="impact-header">
+            <span class="eyebrow light"><i class="fa-solid fa-leaf"></i> Reuse Impact Calculator</span>
+            <h2>Together We Can Make a Greener Campus!</h2>
+            <p>Real-time sustainability metrics automatically calculated from every student loan, swap, and donation.</p>
+          </div>
+
+          <div class="impact-counters">
+            <div class="impact-metric">
+              <i class="fa-solid fa-recycle"></i>
+              <span class="counter-val" id="impactTotalReused">0</span>
+              <span class="counter-lbl">Total Items Reused</span>
+            </div>
+            <div class="impact-metric">
+              <i class="fa-solid fa-hand-holding-heart"></i>
+              <span class="counter-val" id="impactTotalDonated">0</span>
+              <span class="counter-lbl">Total Items Donated</span>
+            </div>
+            <div class="impact-metric">
+              <i class="fa-solid fa-right-left"></i>
+              <span class="counter-val" id="impactTotalExchanges">0</span>
+              <span class="counter-lbl">Successful Exchanges</span>
+            </div>
+            <div class="impact-metric">
+              <i class="fa-solid fa-book-reader"></i>
+              <span class="counter-val" id="impactTotalBorrowings">0</span>
+              <span class="counter-lbl">Successful Borrowings</span>
+            </div>
+            <div class="impact-metric highlight">
+              <i class="fa-solid fa-weight-scale"></i>
+              <span class="counter-val"><span id="impactWasteKg">0</span> kg</span>
+              <span class="counter-lbl">Estimated Waste Reduced</span>
+            </div>
+          </div>
+
+          <div class="impact-visuals-grid">
+            <!-- Progress Bars -->
+            <div class="impact-subcard">
+              <h3><i class="fa-solid fa-bullseye"></i> Semester Zero-Waste Milestones</h3>
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span>Campus Reuse Goal (100 Items)</span>
+                  <strong id="goalReusePct">0%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill green" id="goalReuseBar"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span>Landfill Diversion Target (250 kg)</span>
+                  <strong id="goalWastePct">0%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill blue" id="goalWasteBar"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span>Peer Donation Drive (40 Donations)</span>
+                  <strong id="goalDonatePct">0%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill teal" id="goalDonateBar"></div></div>
+              </div>
+            </div>
+
+            <!-- Category Impact Chart -->
+            <div class="impact-subcard">
+              <h3><i class="fa-solid fa-chart-column"></i> Reused Items by Category</h3>
+              <div class="bar-chart" id="impactCategoryChart"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7 & 9. BROWSE ITEMS + SMART MATCHING ==================== -->
+    <section id="browse" class="page-section">
+      <div class="container section-block">
+        <div class="section-heading">
+          <span class="eyebrow">Campus Marketplace</span>
+          <h2>Browse Reusable Items</h2>
+          <p>Filter by category, search by keyword, or run the Smart Item Matcher to find exact matches.</p>
+        </div>
+
+        <!-- 9. Smart Item Matching System -->
+        <div class="card smart-match-card">
+          <div class="smart-match-head">
+            <div>
+              <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Smart Item Matching System</h3>
+              <p>Describe what you need for classes, events, or hostel life—we'll match available campus items instantly.</p>
+            </div>
+          </div>
+          <form id="smartMatchForm" class="smart-match-form">
+            <input type="text" id="matchKeyword" placeholder="e.g., Scientific calculator, Data Structures book, kettle..." />
+            <select id="matchCategory">
+              <option value="All">All Categories</option>
+              <option value="Books & Notes">Books &amp; Notes</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Stationery">Stationery</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Sports Equipment">Sports Equipment</option>
+              <option value="Event Decorations">Event Decorations</option>
+              <option value="Hostel Items">Hostel Items</option>
+              <option value="Others">Others</option>
+            </select>
+            <select id="matchType">
+              <option value="All">Any Sharing Option</option>
+              <option value="Lend">Lend / Borrow</option>
+              <option value="Exchange">Exchange</option>
+              <option value="Donate">Donate (Free)</option>
+            </select>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-magnifying-glass-chart"></i> Find Matches
+            </button>
+          </form>
+          <div id="smartMatchBanner" class="match-banner hidden"></div>
+          <div id="smartMatchResults" class="items-grid compact-grid"></div>
+        </div>
+
+        <!-- Search, Category Filter & Sorting Controls -->
+        <div class="card filter-bar">
+          <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="browseSearch" placeholder="Search items, descriptions, or owner names..." />
+          </div>
+          <select id="browseCategory">
+            <option value="All">All Categories</option>
+            <option value="Books & Notes">Books &amp; Notes</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Stationery">Stationery</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Sports Equipment">Sports Equipment</option>
+            <option value="Event Decorations">Event Decorations</option>
+            <option value="Hostel Items">Hostel Items</option>
+            <option value="Others">Others</option>
+          </select>
+          <select id="browseStatus">
+            <option value="All">All Availability</option>
+            <option value="Available">Available Only</option>
+            <option value="Borrowed">Currently Borrowed</option>
+          </select>
+          <select id="browseSort">
+            <option value="newest">Sort: Newest First</option>
+            <option value="oldest">Sort: Oldest First</option>
+            <option value="name-asc">Sort: Name (A–Z)</option>
+            <option value="available">Sort: Available First</option>
+          </select>
+        </div>
+
+        <!-- Category Quick Pills -->
+        <div class="category-pills" id="categoryPills">
+          <button class="pill active" data-cat="All">All</button>
+          <button class="pill" data-cat="Books & Notes">Books &amp; Notes</button>
+          <button class="pill" data-cat="Electronics">Electronics</button>
+          <button class="pill" data-cat="Stationery">Stationery</button>
+          <button class="pill" data-cat="Clothing">Clothing</button>
+          <button class="pill" data-cat="Sports Equipment">Sports Equipment</button>
+          <button class="pill" data-cat="Event Decorations">Event Decorations</button>
+          <button class="pill" data-cat="Hostel Items">Hostel Items</button>
+          <button class="pill" data-cat="Others">Others</button>
+        </div>
+
+        <div class="items-grid" id="browseItemsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. LIST AN ITEM ==================== -->
+    <section id="list-item" class="page-section">
+      <div class="container section-block narrow">
+        <div class="section-heading">
+          <span class="eyebrow">Share With Peers</span>
+          <h2 id="listFormHeading">List a Reusable Item</h2>
+          <p>Post items you no longer need or are happy to lend. Listings appear immediately in Browse Items.</p>
+        </div>
+
+        <form id="listItemForm" class="card form-card" novalidate>
+          <input type="hidden" id="editItemId" value="" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="itemName">Item Name *</label>
+              <input type="text" id="itemName" placeholder="e.g., Engineering Drawing Kit" required />
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="itemCategory">Category *</label>
+              <select id="itemCategory" required>
+                <option value="">Select Category</option>
+                <option value="Books & Notes">Books &amp; Notes</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Sports Equipment">Sports Equipment</option>
+                <option value="Event Decorations">Event Decorations</option>
+                <option value="Hostel Items">Hostel Items</option>
+                <option value="Others">Others</option>
+              </select>
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="itemCondition">Item Condition *</label>
+              <select id="itemCondition" required>
+                <option value="">Select Condition</option>
+                <option value="Like New">Like New</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+              </select>
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="itemSharingType">Sharing Type *</label>
+              <select id="itemSharingType" required>
+                <option value="Lend">Lend (Temporary Loan)</option>
+                <option value="Borrow">Borrow Request Listing</option>
+                <option value="Exchange">Exchange (Item Swap)</option>
+                <option value="Donate">Donate (Free to Keep)</option>
+              </select>
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="itemAvailableFrom">Available From *</label>
+              <input type="date" id="itemAvailableFrom" required />
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group" id="returnDateGroup">
+              <label for="itemReturnDate">Return Date (for lending)</label>
+              <input type="date" id="itemReturnDate" />
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group full-span">
+              <label for="itemImageFile">Item Image (Upload Photo or Leave Blank for Category Preset)</label>
+              <div class="file-upload-row">
+                <input type="file" id="itemImageFile" accept="image/*" />
+                <img id="itemImagePreview" src="" alt="Preview" class="img-preview hidden" />
+              </div>
+            </div>
+
+            <div class="form-group full-span">
+              <label for="itemDescription">Item Description *</label>
+              <textarea id="itemDescription" rows="3" placeholder="Mention condition details, included accessories, pickup hostel/department..." required></textarea>
+              <small class="error-msg"></small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="submitItemBtn">
+              <i class="fa-solid fa-paper-plane"></i> Submit Item
+            </button>
+            <button type="button" class="btn btn-outline hidden" id="cancelEditBtn">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 10. BORROWING & RETURN MANAGEMENT ==================== -->
+    <section id="requests" class="page-section">
+      <div class="container section-block">
+        <div class="section-heading">
+          <span class="eyebrow">Lifecycle &amp; Returns</span>
+          <h2>My Requests &amp; Borrowing Management</h2>
+          <p>Manage incoming borrow requests, track return deadlines, spot overdue items, and view history.</p>
+        </div>
+
+        <div class="tabs-bar">
+          <button class="tab-btn active" data-req-tab="outgoing">My Borrow Requests (<span id="countOutgoing">0</span>)</button>
+          <button class="tab-btn" data-req-tab="incoming">Incoming Requests for My Items (<span id="countIncoming">0</span>)</button>
+          <button class="tab-btn" data-req-tab="history">Borrowing History (<span id="countHistory">0</span>)</button>
+        </div>
+
+        <div id="reqTabOutgoing" class="req-panel active"></div>
+        <div id="reqTabIncoming" class="req-panel"></div>
+        <div id="reqTabHistory" class="req-panel"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. STUDENT DASHBOARD ==================== -->
+    <section id="dashboard" class="page-section">
+      <div class="container section-block">
+        <div class="dash-welcome card">
+          <div>
+            <span class="eyebrow">Personal Sustainability Hub</span>
+            <h2 id="dashStudentName">Welcome back, Student!</h2>
+            <p id="dashStudentMeta">Track your listings, active loans, return reminders, and eco contributions.</p>
+          </div>
+          <button class="btn btn-primary" data-nav="list-item">
+            <i class="fa-solid fa-plus"></i> List New Item
+          </button>
+        </div>
+
+        <!-- 5 Personal Statistics -->
+        <div class="dash-stats-grid">
+          <div class="card dash-stat">
+            <i class="fa-solid fa-tags green"></i>
+            <h3 id="dashItemsListed">0</h3>
+            <span>Items Listed</span>
+          </div>
+          <div class="card dash-stat">
+            <i class="fa-solid fa-hand-holding blue"></i>
+            <h3 id="dashItemsBorrowed">0</h3>
+            <span>Items Borrowed</span>
+          </div>
+          <div class="card dash-stat">
+            <i class="fa-solid fa-share-from-square teal"></i>
+            <h3 id="dashItemsLent">0</h3>
+            <span>Items Lent</span>
+          </div>
+          <div class="card dash-stat">
+            <i class="fa-solid fa-gift emerald"></i>
+            <h3 id="dashItemsDonated">0</h3>
+            <span>Items Donated</span>
+          </div>
+          <div class="card dash-stat">
+            <i class="fa-solid fa-circle-check sky"></i>
+            <h3 id="dashSuccessfulReturns">0</h3>
+            <span>Successful Returns</span>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <!-- My Listed Items -->
+          <div class="card dash-panel">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-box"></i> My Listed Items</h3>
+              <button class="text-btn" data-nav="list-item">+ Add</button>
+            </div>
+            <div id="dashMyListedItems" class="dash-list"></div>
+          </div>
+
+          <!-- Return Date Reminders -->
+          <div class="card dash-panel">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-clock"></i> Return Date Reminders</h3>
+            </div>
+            <div id="dashReturnReminders" class="dash-list"></div>
+          </div>
+
+          <!-- My Borrow Requests -->
+          <div class="card dash-panel">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-paper-plane"></i> My Borrow Requests</h3>
+              <button class="text-btn" data-nav="requests">Manage</button>
+            </div>
+            <div id="dashMyBorrowRequests" class="dash-list"></div>
+          </div>
+
+          <!-- My Lending Activities & Pending Requests -->
+          <div class="card dash-panel">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-handshake-angle"></i> Lending &amp; Pending Requests</h3>
+              <button class="text-btn" data-nav="requests">Review</button>
+            </div>
+            <div id="dashLendingActivities" class="dash-list"></div>
+          </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="card dash-panel mt-24">
+          <div class="panel-head">
+            <h3><i class="fa-solid fa-bolt"></i> Recent Activities</h3>
+          </div>
+          <div id="dashRecentActivities" class="activity-timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. USER AUTHENTICATION ==================== -->
+    <section id="auth" class="page-section">
+      <div class="container section-block narrow">
+        <div class="auth-switch">
+          <button class="auth-tab active" id="showLoginTab">Student Login</button>
+          <button class="auth-tab" id="showRegisterTab">Student Registration</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="card form-card" novalidate>
+          <h2><i class="fa-solid fa-right-to-bracket"></i> Student Login</h2>
+          <p class="form-sub">Sign in with your college email to borrow, lend, or list campus items.</p>
+
+          <div class="form-group">
+            <label for="loginEmail">College Email *</label>
+            <input type="email" id="loginEmail" placeholder="name@campus.edu" required />
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password *</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            <small class="error-msg"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Login to ReUse Campus</button>
+          <p class="demo-hint">Demo Account: <strong>aarav.sharma@campus.edu</strong> / <strong>Campus@123</strong></p>
+        </form>
+
+        <!-- Registration Form -->
+        <form id="registerForm" class="card form-card hidden" novalidate>
+          <h2><i class="fa-solid fa-user-plus"></i> Student Registration</h2>
+          <p class="form-sub">Create your verified student account to join the circular campus network.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="regFullName">Full Name *</label>
+              <input type="text" id="regFullName" placeholder="Priya Verma" required />
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="regStudentId">Student ID *</label>
+              <input type="text" id="regStudentId" placeholder="STU2026205" required />
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">College Email *</label>
+              <input type="email" id="regEmail" placeholder="priya.v@campus.edu" required />
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="regDepartment">Department *</label>
+              <select id="regDepartment" required>
+                <option value="">Select Department</option>
+                <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Biotechnology">Biotechnology</option>
+                <option value="Business & Management">Business &amp; Management</option>
+                <option value="Design & Architecture">Design &amp; Architecture</option>
+                <option value="Arts & Humanities">Arts &amp; Humanities</option>
+                <option value="Bachelor of Compter Application">Arts &amp; Humanities</option>
+                <option value="Bachelor of Business Administration">Arts &amp; Humanities</option>
+              </select>
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Password *</label>
+              <input type="password" id="regPassword" placeholder="Min 6 characters" required />
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="regConfirmPassword">Confirm Password *</label>
+              <input type="password" id="regConfirmPassword" placeholder="Re-enter password" required />
+              <small class="error-msg"></small>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Student Account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== STUDENT PROFILE ==================== -->
+    <section id="profile" class="page-section">
+      <div class="container section-block narrow">
+        <div class="card profile-card" id="profileContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Request Item Modal -->
+  <div class="modal-backdrop hidden" id="requestModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalItemTitle">Request Item</h3>
+        <button class="icon-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="borrowRequestForm">
+        <input type="hidden" id="modalItemId" />
+        <p id="modalItemMeta" class="modal-meta"></p>
+        <div class="form-group">
+          <label for="reqBorrowDate">Borrow / Pickup Date *</label>
+          <input type="date" id="reqBorrowDate" required />
+        </div>
+        <div class="form-group" id="reqReturnDateWrap">
+          <label for="reqReturnDate">Expected Return Date *</label>
+          <input type="date" id="reqReturnDate" required />
+        </div>
+        <div class="form-group">
+          <label for="reqNote">Note to Owner</label>
+          <textarea id="reqNote" rows="2" placeholder="Hi! I need this for my upcoming lab/exam..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send Request</button>
+          <button type="button" class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- ==================== 14. FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img id="footerLogoImg" src="Reloop Logo.png" alt="Reloop  Logo" class="brand-logo" />
+          <span class="brand-title">Reloop<span>Campus</span></span>
+        </div>
+        <p class="footer-tagline">"Return. Recover. Reuse. Reimagine  – Building a Sustainable Campus Together."</p>
+        <div class="social-links">
+          <a href="#home" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#home" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#home" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#home" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home" data-nav="home">About Us</a></li>
+          <li><a href="#home" data-nav="home">How It Works</a></li>
+          <li><a href="#browse" data-nav="browse">Browse Items</a></li>
+          <li><a href="#dashboard" data-nav="dashboard">Student Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Campus Support</h4>
+        <ul>
+          <li><a href="#auth" data-nav="auth">Contact Us</a></li>
+          <li><a href="#home" data-nav="home">Privacy Policy</a></li>
+          <li><a href="#home" data-nav="home">Zero-Waste Guidelines</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Sustainability Desk</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Student Green Hub-Kalyani,Nadia</p>
+        <p><i class="fa-solid fa-envelope"></i> green@reloopcampus.edu</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Reloop Campus. All rights reserved.Return. Recover. Reuse. Reimagine – Building a Sustainable Campus Together.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
